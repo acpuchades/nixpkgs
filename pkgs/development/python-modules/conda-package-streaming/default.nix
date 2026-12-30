@@ -18,6 +18,11 @@ buildPythonPackage rec {
     hash = "sha256-BfvD+64c9uxBvEJnAuI4MaF0CqS9Gwnqx1Xi+l36Dwo=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "flit_core >=3.2,<4" "flit_core"
+  '';
+
   build-system = [ flit-core ];
   dependencies = [
     requests
