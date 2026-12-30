@@ -14376,6 +14376,8 @@ self: super: with self; {
 
   preshed = callPackage ../development/python-modules/preshed { };
 
+  presidio-anonymizer = callPackage ../development/python-modules/presidio-anonymizer { };
+
   presto-python-client = callPackage ../development/python-modules/presto-python-client { };
 
   pretend = callPackage ../development/python-modules/pretend { };
