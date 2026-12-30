@@ -67,6 +67,14 @@ buildPythonPackage rec {
 
   patches = [ ./0001-conda_exe.patch ];
 
+  postPatch = ''
+    substituteInPlace conda/base/context.py \
+      --replace-fail "@out@" "$out"
+    # main_pip refuses every command but init and info
+    substituteInPlace pyproject.toml \
+      --replace-fail "conda.cli.main_pip:main" "conda.cli.main:main"
+  '';
+
   makeWrapperArgs = [
     "--set"
     "CONDA_EXE"
